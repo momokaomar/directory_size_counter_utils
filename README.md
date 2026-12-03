@@ -37,3 +37,10 @@ A second edge: `summarize_directory` accepts a path that is a regular file, or a
   - `.path`, `.total_bytes`, `.file_count`, `.children`
   - `.as_dict()` — nested dict suitable for `json.dumps`.
   - `.flatten()` — this node followed by all descendants, depth-first.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
